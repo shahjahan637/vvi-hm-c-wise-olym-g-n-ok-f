@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Pro MCQ Quiz</title>
+<style>
+body { font-family: Arial, sans-serif; padding:20px;}
+.question { margin-bottom:25px; padding:15px; border:1px solid #ccc; border-radius:8px;}
+.options input { margin-right:8px;}
+.correct { color:green; font-weight:bold;}
+.wrong { color:red; font-weight:bold;}
+</style>
+<script>
+function checkAnswers(){
+    let keys = {
+        q1:"none", q2:"none", q3:"C", q4:"none",
+        q5:"D", q6:"D", q7:"BD", q8:"A"
+    };
+    for(let q in keys){
+        let selected = document.querySelector(`input[name=${q}]:checked`);
+        let res = document.getElementById(q+"_res");
+        if(!selected){ res.innerHTML="Not answered"; res.className="wrong"; continue;}
+        if(keys[q]==="none"){
+            res.innerHTML="Correct — actual answer is not in options";
+            res.className="correct";
+        } else if(keys[q].includes(selected.value)){
+            res.innerHTML="Correct";
+            res.className="correct";
+        } else {
+            res.innerHTML="Wrong";
+            res.className="wrong";
+        }
+    }
+}
+</script>
+</head>
+<body>
+
+<h2>Advanced Pro MCQ Quiz</h2>
+
+<div class="question">
+<p>1. If f(x)=x²–5x+k gives same remainder for (x-3) and (x-2), k = ?</p>
+<div class="options">
+<label><input type="radio" name="q1" value="A">5</label><br>
+<label><input type="radio" name="q1" value="B">7</label><br>
+<label><input type="radio" name="q1" value="C">1</label><br>
+<label><input type="radio" name="q1" value="D">9</label><br>
+</div>
+<p id="q1_res"></p>
+</div>
+
+<div class="question">
+<p>2. Roots 1,2,3 for x³ - px² + qx - 6 = 0. Find p+q.</p>
+<div class="options">
+<label><input type="radio" name="q2" value="A">10</label><br>
+<label><input type="radio" name="q2" value="B">12</label><br>
+<label><input type="radio" name="q2" value="C">14</label><br>
+<label><input type="radio" name="q2" value="D">16</label><br>
+</div>
+<p id="q2_res"></p>
+</div>
+
+<div class="question">
+<p>3. Intersection of 2x−y=3 and x+y=5 lies on y²=4x ?</p>
+<div class="options">
+<label><input type="radio" name="q3" value="A">Always true</label><br>
+<label><input type="radio" name="q3" value="B">Only if coeff of y = 0</label><br>
+<label><input type="radio" name="q3" value="C">False</label><br>
+<label><input type="radio" name="q3" value="D">Only if constant changes</label><br>
+</div>
+<p id="q3_res"></p>
+</div>
+
+<div class="question">
+<p>4. If f(x)=ax+b is 1-1, onto and f⁻¹(3)=2, find a.</p>
+<div class="options">
+<label><input type="radio" name="q4" value="A">0</label><br>
+<label><input type="radio" name="q4" value="B">1</label><br>
+<label><input type="radio" name="q4" value="C">2</label><br>
+<label><input type="radio" name="q4" value="D">3</label><br>
+</div>
+<p id="q4_res"></p>
+</div>
+
+<div class="question">
+<p>5. f(x)=x²+1 (ℝ→ℝ). Which is true?</p>
+<div class="options">
+<label><input type="radio" name="q5" value="A">Onto</label><br>
+<label><input type="radio" name="q5" value="B">One-one</label><br>
+<label><input type="radio" name="q5" value="C">Invertible</label><br>
+<label><input type="radio" name="q5" value="D">None</label><br>
+</div>
+<p id="q5_res"></p>
+</div>
+
+<div class="question">
+<p>6. Circle x²+y²=25 intersects ellipse x²/9 + y²/16 =1 at how many points?</p>
+<div class="options">
+<label><input type="radio" name="q6" value="A">0</label><br>
+<label><input type="radio" name="q6" value="B">2</label><br>
+<label><input type="radio" name="q6" value="C">4</label><br>
+<label><input type="radio" name="q6" value="D">0,2 or 4 depending</label><br>
+</div>
+<p id="q6_res"></p>
+</div>
+
+<div class="question">
+<p>7. Tangent to hyperbola x²/9 − y²/4 = 1 ?</p>
+<div class="options">
+<label><input type="radio" name="q7" value="A">A</label> y=5<br>
+<label><input type="radio" name="q7" value="B">B</label> x=1<br>
+<label><input type="radio" name="q7" value="C">C</label> 3x+2y=8<br>
+<label><input type="radio" name="q7" value="D">D</label> 2x−y=1<br>
+</div>
+<p id="q7_res"></p>
+</div>
+
+<div class="question">
+<p>8. Transform y²=8x by x'=x+2, y'=y−1.</p>
+<div class="options">
+<label><input type="radio" name="q8" value="A">(y'+1)² = 8(x'−2)</label><br>
+<label><input type="radio" name="q8" value="B">(y'−1)² = 8(x'+2)</label><br>
+<label><input type="radio" name="q8" value="C">(y'−1)² = 8x'</label><br>
+<label><input type="radio" name="q8" value="D">(y'+1)² = 8x'</label><br>
+</div>
+<p id="q8_res"></p>
+</div>
+
+<button onclick="checkAnswers()">Submit</button>
+
+</body>
+</html>

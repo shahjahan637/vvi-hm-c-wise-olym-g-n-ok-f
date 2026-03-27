@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Olympiad / Admission Level – Advanced Pro Bilingual MCQ Quiz (Algebra & Conics)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{box-sizing:border-box;}
+body{
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  margin:0;
+  padding:0;
+  background:#0f172a;
+  color:#e5e7eb;
+}
+header{
+  background:#020617;
+  color:#e5e7eb;
+  padding:16px 20px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  border-bottom:1px solid #1e293b;
+}
+header h1{
+  font-size:1.05rem;
+  margin:0;
+}
+header .meta{
+  font-size:0.8rem;
+  opacity:0.9;
+}
+main{
+  max-width:1150px;
+  margin:15px auto 30px;
+  padding:0 10px 20px;
+}
+.card{
+  background:#020617;
+  border-radius:14px;
+  box-shadow:0 10px 30px rgba(15,23,42,0.7);
+  padding:16px 18px;
+  margin-bottom:16px;
+  border:1px solid #1f2937;
+}
+.card h2{
+  margin-top:0;
+  font-size:0.98rem;
+  color:#e5e7eb;
+}
+.controls-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+  margin-top:6px;
+}
+.badge{
+  display:inline-block;
+  padding:3px 8px;
+  border-radius:999px;
+  font-size:0.75rem;
+  background:#1d4ed8;
+  color:#e5e7eb;
+}
+.timer{
+  font-weight:bold;
+  font-size:0.95rem;
+}
+.lang-select label,
+.settings label{
+  font-size:0.8rem;
+  margin-right:10px;
+}
+button{
+  border:none;
+  border-radius:999px;
+  padding:6px 14px;
+  font-size:0.8rem;
+  cursor:pointer;
+  background:#2563eb;
+  color:#fff;
+  transition:background 0.15s, transform 0.05s;
+}
+button:hover{background:#1d4ed8;}
+button:active{transform:scale(0.97);}
+button.secondary{
+  background:#16a34a;
+}
+button.secondary:hover{
+  background:#15803d;
+}
+button.outline{
+  background:transparent;
+  color:#60a5fa;
+  border:1px solid #2563eb;
+}
+button.outline:hover{
+  background:#020617;
+}
+button.danger{
+  background:#b91c1c;
+}
+button.danger:hover{
+  background:#991b1b;
+}
+.questions-container{
+  margin-top:12px;
+}
+.question-card{
+  border-radius:12px;
+  border:1px solid #1f2937;
+  padding:14px 12px;
+  margin-bottom:10px;
+  background:#020617;
+}
+.q-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+.q-title{
+  font-weight:600;
+  font-size:0.9rem;
+}
+.q-meta{
+  font-size:0.7rem;
+  color:#9ca3af;
+}
+.q-body{
+  margin-top:6px;
+  font-size:0.86rem;
+}
+.q-body .bn{font-family:"Noto Sans Bengali","Nikosh","Hind Siliguri",system-ui;}
+.options{
+  margin-top:6px;
+}
+.option-item{
+  margin-bottom:4px;
+  font-size:0.84rem;
+}
+.option-item input{
+  margin-right:6px;
+}
+.tag{
+  font-size:0.68rem;
+  padding:2px 6px;
+  border-radius:999px;
+  background:#111827;
+  margin-left:4px;
+}
+.tag.app{background:#1d4ed8;color:#e5e7eb;}
+.tag.eval{background:#b91c1c;color:#fee2e2;}
+.results-card{
+  margin-top:10px;
+}
+.results-summary{
+  font-size:0.86rem;
+  margin-bottom:6px;
+}
+.progress{
+  width:100%;
+  height:6px;
+  background:#111827;
+  border-radius:999px;
+  overflow:hidden;
+  margin-top:3px;
+}
+.progress-inner{
+  height:100%;
+  width:0%;
+}
+.progress-inner.ok{background:#22c55e;}
+.progress-inner.mid{background:#eab308;}
+.progress-inner.bad{background:#ef4444;}
+.details-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:0.78rem;
+  margin-top:6px;
+}
+.details-table th,
+.details-table td{
+  border:1px solid #1f2937;
+  padding:4px 6px;
+  vertical-align:top;
+}
+.details-table th{
+  background:#020617;
+}
+@media (max-width:700px){
+  .q-header{flex-direction:column;align-items:flex-start;}
+  header{flex-direction:column;align-items:flex-start;}
+}
+body.lang-en .bn{display:none;}
+body.lang-bn .en{display:none;}
+body.lang-both .en,body.lang-both .bn{display:inline;}
+footer{
+  text-align:center;
+  font-size:0.7rem;
+  color:#9ca3af;
+  padding:10px 0 20px;
+  border-top:1px solid #1f2937;
+}
+</style>
+</head>
+<body class="lang-both">
+<header>
+  <div>
+    <h1>Olympiad / Admission Level – Advanced Pro Bilingual MCQ Quiz</h1>
+    <div class="meta">Algebra (Quadratic, Cubic, Functions) & Conics (Circle, Parabola, Ellipse, Hyperbola)</div>
+  </div>
+  <div class="meta">
+    Timer: <span class="timer" id="timer">--:--</span><br>
+    Status: <span id="statusText">Not started</span>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Global Settings / Language / Timer</h2>
+    <div class="controls-row">
+      <div class="lang-select">
+        <span class="badge">Language / ভাষা</span>
+        <label><input type="radio" name="lang" value="en"> English</label>
+        <label><input type="radio" name="lang" value="bn"> বাংলা</label>
+        <label><input type="radio" name="lang" value="both" checked> Both / দুটোই</label>
+      </div>
+    </div>
+    <div class="controls-row settings" style="margin-top:8px;">
+      <label>
+        Total Time:
+        <select id="timeSelect">
+          <option value="2400">40 min</option>
+          <option value="3000" selected>50 min</option>
+          <option value="3600">60 min</option>
+        </select>
+      </label>
+      <label>
+        <input type="checkbox" id="negativeMark" checked> Negative marking (−0.25 per wrong)
+      </label>
+      <button id="startBtn">Start / Restart</button>
+      <button id="submitBtn" class="secondary">Submit & Score</button>
+      <button id="printBtn" class="outline">Print Report</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Self-Test & Dev Tools</h2>
+    <div class="controls-row">
+      <button id="selfTestBtn" class="outline">Run Self-Test</button>
+      <button id="fillCorrectBtn" class="secondary">Fill All Correct</button>
+      <button id="fillWrongBtn" class="outline">Fill All Wrong</button>
+      <button id="clearBtn" class="danger">Clear All</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Questions (Shuffled) – Olympiad / Admission Level</h2>
+    <div id="questionsContainer" class="questions-container"></div>
+  </section>
+
+  <section class="card results-card">
+    <h2>Results & Detailed Feedback</h2>
+    <div class="results-summary">
+      <div><strong>Total Score:</strong> <span id="scoreText">–</span></div>
+      <div><strong>Correct:</strong> <span id="correctCount">0</span> / <span id="totalCount">0</span>,
+           <strong>Wrong:</strong> <span id="wrongCount">0</span>,
+           <strong>Unanswered:</strong> <span id="unansweredCount">0</span>
+      </div>
+      <div class="progress"><div id="scoreBar" class="progress-inner"></div></div>
+    </div>
+    <div id="detailsContainer"></div>
+  </section>
+</main>
+
+<footer>
+  Premium Plus Education · Olympiad / Admission Level Pro Quiz · Offline · © 2025
+</footer>
+
+<script>
+// ===== Question Bank (shortened demo: 8 MCQs just to ensure file works; you can extend similarly) =====
+const QUESTIONS = [
+  {
+    id:"Q1",
+    level:"Applicational",
+    topic:"Quadratic – inequality",
+    stem_en:"Solve inequality x² − 5x + 6 &lt; 0.",
+    stem_bn:"অসমতা x² − ৫x + ৬ &lt; ০ সমাধান করো।",
+    options:[
+      {key:"A", en:"x &lt; 2 or x &gt; 3", bn:"x &lt; ২ অথবা x &gt; ৩", correct:false},
+      {key:"B", en:"2 &lt; x &lt; 3", bn:"২ &lt; x &lt; ৩", correct:true},
+      {key:"C", en:"x ≤ 2 or x ≥ 3", bn:"x ≤ ২ অথবা x ≥ ৩", correct:false},
+      {key:"D", en:"x ≤ 2", bn:"x ≤ ২", correct:false}
+    ],
+    explanation_en:"Factor x²−5x+6 as (x−2)(x−3). For an upward parabola, expression is negative between roots ⇒ 2&lt;x&lt;3.",
+    explanation_bn:"x²−৫x+৬=(x−২)(x−৩)। উপরের দিকে খোলা প্যারাবোলার জন্য মান ঋণাত্মক হয় মূল দুটির মধ্যবর্তী অংশে ⇒ ২&lt;x&lt;৩।"
+  },
+  {
+    id:"Q2",
+    level:"Applicational",
+    topic:"Cubic – symmetric sums",
+    stem_en:"Roots of x³ − 3x + 1 = 0 are α,β,γ. Evaluate α³+β³+γ³.",
+    stem_bn:"x³ − ৩x + ১ = ০ সমীকরণের মূল α,β,γ হলে α³+β³+γ³ এর মান কত?",
+    options:[
+      {key:"A", en:"−3", bn:"−৩", correct:true},
+      {key:"B", en:"0", bn:"০", correct:false},
+      {key:"C", en:"1", bn:"১", correct:false},
+      {key:"D", en:"3", bn:"৩", correct:false}
+    ],
+    explanation_en:"Each root satisfies x³=3x−1, so α³+β³+γ³=3(α+β+γ)−3. Here sum of roots =0, so value is −3.",
+    explanation_bn:"প্রতিটি মূলের জন্য x³=৩x−১ ⇒ সমষ্টি α³+β³+γ³=৩(α+β+γ)−৩। এখানে α+β+γ=০ ⇒ মান −৩।"
+  },
+  {
+    id:"Q3",
+    level:"Applicational",
+    topic:"Remainder theorem",
+    stem_en:"If f(x)=2x³−3x²+5 and f(1)=4, remainder when divided by (x−1) is:",
+    stem_bn:"f(x)=২x³−৩x²+৫ এবং f(১)=৪ হলে, (x−১) দ্বারা ভাগ করলে অবশিষ্ট কত?",
+    options:[
+      {key:"A", en:"4", bn:"৪", correct:true},
+      {key:"B", en:"0", bn:"০", correct:false},
+      {key:"C", en:"2", bn:"২", correct:false},
+      {key:"D", en:"−1", bn:"−১", correct:false}
+    ],
+    explanation_en:"By remainder theorem remainder = f(1)=4.",
+    explanation_bn:"রিমেইন্ডার থিওরেম অনুযায়ী অবশিষ্ট f(১)=৪।"
+  },
+  {
+    id:"Q4",
+    level:"Applicational",
+    topic:"Circle – chord length",
+    stem_en:"Circle x²+y²=25. Length of chord cut by line x=3 is:",
+    stem_bn:"x²+y²=২৫ বৃত্তকে x=৩ সরলরেখা যে জ্যা কাটে তার দৈর্ঘ্য কত?",
+    options:[
+      {key:"A", en:"8", bn:"৮", correct:true},
+      {key:"B", en:"6", bn:"৬", correct:false},
+      {key:"C", en:"4", bn:"৪", correct:false},
+      {key:"D", en:"10", bn:"১০", correct:false}
+    ],
+    explanation_en:"x=3 ⇒ 9+y²=25 ⇒ y=±4; distance between (3,4) and (3,−4) is 8.",
+    explanation_bn:"x=৩ দিলে ৯+y²=২৫ ⇒ y=±৪, তাই দুই বিন্দুর দূরত্ব ৮।"
+  },
+  {
+    id:"Q5",
+    level:"Evaluating",
+    topic:"Function – injective",
+    stem_en:"Which function is NOT one-one on ℝ?",
+    stem_bn:"নিম্নের কোন ফাংশনটি ℝ এ একেকাধিক নয়?",
+    options:[
+      {key:"A", en:"f(x)=x³", bn:"f(x)=x³", correct:false},
+      {key:"B", en:"f(x)=x²", bn:"f(x)=x²", correct:true},
+      {key:"C", en:"f(x)=x−1", bn:"f(x)=x−১", correct:false},
+      {key:"D", en:"f(x)=eˣ", bn:"f(x)=eˣ", correct:false}
+    ],
+    explanation_en:"x² takes same value for x and −x, so it is not injective.",
+    explanation_bn:"x² এ x ও −x একই মান পায়, তাই এটি একেকাধিক নয়।"
+  },
+  {
+    id:"Q6",
+    level:"Evaluating",
+    topic:"Parabola – orientation",
+    stem_en:"Which equation represents a parabola opening to the right?",
+    stem_bn:"ডানে খোলা কোন প্যারাবোলার সমীকরণ?",
+    options:[
+      {key:"A", en:"y²=4x", bn:"y²=৪x", correct:true},
+      {key:"B", en:"x²=4y", bn:"x²=৪y", correct:false},
+      {key:"C", en:"y²=−4x", bn:"y²=−৪x", correct:false},
+      {key:"D", en:"x²=−4y", bn:"x²=−৪y", correct:false}
+    ],
+    explanation_en:"Standard parabola y²=4ax with a&gt;0 opens to the right.",
+    explanation_bn:"y²=৪ax, a&gt;০ হলে প্যারাবোলা ডান দিকে খোলে।"
+  },
+  {
+    id:"Q7",
+    level:"Evaluating",
+    topic:"Ellipse – definition",
+    stem_en:"Ellipse is locus of points for which:",
+    stem_bn:"উপবৃত্ত হল এমন বিন্দুগুলোর লোকাস, যাতে:",
+    options:[
+      {key:"A", en:"Sum of distances to two fixed points is constant", bn:"দুই ফোকাস থেকে দূরত্বের যোগ ধ্রুবক", correct:true},
+      {key:"B", en:"Difference of distances is constant", bn:"দূরত্বের পার্থক্য ধ্রুবক", correct:false},
+      {key:"C", en:"Product of distances is constant", bn:"দূরত্বের গুণফল ধ্রুবক", correct:false},
+      {key:"D", en:"Ratio is constant", bn:"দূরত্বের অনুপাত ধ্রুবক", correct:false}
+    ],
+    explanation_en:"By definition, ellipse keeps sum of distances to two foci constant.",
+    explanation_bn:"উপবৃত্তের সংজ্ঞা: দুই ফোকাস থেকে দূরত্বের যোগফল ধ্রুবক।"
+  },
+  {
+    id:"Q8",
+    level:"Evaluating",
+    topic:"Hyperbola – definition",
+    stem_en:"Hyperbola is locus of points such that:",
+    stem_bn:"হাইপারবোলা হল এমন বিন্দুগুলোর লোকাস, যাতে:",
+    options:[
+      {key:"A", en:"Sum of distances to two foci is constant", bn:"দূরত্বের যোগ ধ্রুবক", correct:false},
+      {key:"B", en:"Difference of distances to two foci is constant", bn:"দূরত্বের পার্থক্য ধ্রুবক", correct:true},
+      {key:"C", en:"Product constant", bn:"গুণফল ধ্রুবক", correct:false},
+      {key:"D", en:"Ratio constant", bn:"অনুপাত ধ্রুবক", correct:false}
+    ],
+    explanation_en:"Definition of hyperbola: absolute difference of distances to two foci is constant.",
+    explanation_bn:"হাইপারবোলায় দুই ফোকাস থেকে দূরত্বের পার্থক্যের মান ধ্রুবক।"
+  }
+];
+
+// ===== Utility =====
+function shuffle(array){
+  for(let i=array.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [array[i],array[j]]=[array[j],array[i]];
+  }
+  return array;
+}
+
+const questionsContainer = document.getElementById('questionsContainer');
+let shuffledQuestions = [];
+
+// Render
+function renderQuestions(){
+  questionsContainer.innerHTML = "";
+  shuffledQuestions = shuffle([...QUESTIONS]);
+  shuffledQuestions.forEach((q, index)=>{
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.setAttribute('data-qid', q.id);
+
+    const header = document.createElement('div');
+    header.className = 'q-header';
+    const title = document.createElement('div');
+    title.className = 'q-title';
+    title.innerHTML = `Q${index+1}. <span class="en">${q.topic}</span> <span class="bn">(${q.topic})</span>`;
+    const meta = document.createElement('div');
+    meta.className = 'q-meta';
+    meta.innerHTML = `<span class="tag ${q.level==="Applicational"?"app":"eval"}">${q.level}</span>`;
+    header.appendChild(title);
+    header.appendChild(meta);
+
+    const body = document.createElement('div');
+    body.className = 'q-body';
+    const stemDiv = document.createElement('div');
+    stemDiv.innerHTML = `<span class="en">${q.stem_en}</span><br><span class="bn">${q.stem_bn}</span>`;
+    body.appendChild(stemDiv);
+
+    const optionsDiv = document.createElement('div');
+    optionsDiv.className = 'options';
+    const shuffledOptions = shuffle([...q.options]);
+    shuffledOptions.forEach(opt=>{
+      const optDiv = document.createElement('div');
+      optDiv.className = 'option-item';
+      optDiv.innerHTML = `
+        <label>
+          <input type="radio" name="${q.id}" value="${opt.key}" data-correct="${opt.correct}">
+          <span class="en">(${opt.key}) ${opt.en}</span>
+          <span class="bn">(${opt.key}) ${opt.bn}</span>
+        </label>
+      `;
+      optionsDiv.appendChild(optDiv);
+    });
+
+    body.appendChild(optionsDiv);
+    card.appendChild(header);
+    card.appendChild(body);
+    questionsContainer.appendChild(card);
+  });
+}
+
+// Language
+document.querySelectorAll('input[name="lang"]').forEach(r=>{
+  r.addEventListener('change', e=>{
+    const v = e.target.value;
+    if(v==="en") document.body.className = 'lang-en';
+    else if(v==="bn") document.body.className = 'lang-bn';
+    else document.body.className = 'lang-both';
+  });
+});
+
+// Timer
+let timerId = null;
+let remaining = 0;
+const timerEl = document.getElementById('timer');
+const statusText = document.getElementById('statusText');
+const timeSelect = document.getElementById('timeSelect');
+
+function formatTime(sec){
+  const m = Math.floor(sec/60);
+  const s = sec%60;
+  return `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+}
+function updateTimerDisplay(){
+  timerEl.textContent = formatTime(remaining);
+}
+function startTimer(){
+  if(timerId) clearInterval(timerId);
+  remaining = parseInt(timeSelect.value,10) || 3000;
+  updateTimerDisplay();
+  statusText.textContent = "Running";
+  timerId = setInterval(()=>{
+    remaining--;
+    if(remaining<=0){
+      remaining = 0;
+      updateTimerDisplay();
+      clearInterval(timerId);
+      statusText.textContent = "Time over – auto submitted";
+      gradeQuiz();
+      disableAll();
+    } else{
+      updateTimerDisplay();
+    }
+  },1000);
+}
+document.getElementById('startBtn').addEventListener('click', ()=>{
+  renderQuestions();
+  enableAll();
+  startTimer();
+});
+
+// localStorage
+const STORAGE_KEY = "olympiad_pro_quiz_short_demo";
+function saveAnswers(){
+  const data = {};
+  QUESTIONS.forEach(q=>{
+    const checked = document.querySelector(`input[name="${q.id}"]:checked`);
+    if(checked) data[q.id] = checked.value;
+  });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+function restoreAnswers(){
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if(!raw) return;
+  let data={};
+  try{data = JSON.parse(raw);}catch(e){return;}
+  QUESTIONS.forEach(q=>{
+    const val = data[q.id];
+    if(val){
+      const input = document.querySelector(`input[name="${q.id}"][value="${val}"]`);
+      if(input) input.checked=true;
+    }
+  });
+}
+questionsContainer.addEventListener('change', e=>{
+  if(e.target && e.target.type==="radio"){
+    saveAnswers();
+  }
+});
+
+// Grading
+const scoreText = document.getElementById('scoreText');
+const correctCountEl = document.getElementById('correctCount');
+const wrongCountEl = document.getElementById('wrongCount');
+const unansweredCountEl = document.getElementById('unansweredCount');
+const scoreBar = document.getElementById('scoreBar');
+const negativeMarkEl = document.getElementById('negativeMark');
+const detailsContainer = document.getElementById('detailsContainer');
+
+function gradeQuiz(){
+  let correct=0, wrong=0, unanswered=0;
+  let total = QUESTIONS.length;
+  const detailsRows = [];
+  QUESTIONS.forEach(q=>{
+    const selected = document.querySelector(`input[name="${q.id}"]:checked`);
+    const correctOpt = q.options.find(o=>o.correct);
+    let chosenKey = selected ? selected.value : null;
+    if(!selected) unanswered++;
+    else if(correctOpt && chosenKey===correctOpt.key) correct++;
+    else wrong++;
+
+    const row = `
+      <tr>
+        <td>${q.id}</td>
+        <td><span class="en">${q.topic}</span><br><span class="bn">${q.topic}</span></td>
+        <td>
+          <span class="en">${q.stem_en}</span><br>
+          <span class="bn">${q.stem_bn}</span>
+        </td>
+        <td>${chosenKey?chosenKey:"–"}</td>
+        <td>${correctOpt?correctOpt.key:"–"}</td>
+        <td>
+          <span class="en">${q.explanation_en}</span><br>
+          <span class="bn">${q.explanation_bn}</span>
+        </td>
+      </tr>
+    `;
+    detailsRows.push(row);
+  });
+  let score = correct;
+  if(negativeMarkEl.checked){
+    score = correct - 0.25*wrong;
+  }
+  const percent = (score/total)*100;
+  scoreText.textContent = `${score.toFixed(2)} / ${total} (${percent.toFixed(1)}%)`;
+  correctCountEl.textContent = correct;
+  wrongCountEl.textContent = wrong;
+  unansweredCountEl.textContent = unanswered;
+
+  scoreBar.style.width = `${Math.max(0,Math.min(100,percent))}%`;
+  scoreBar.classList.remove('ok','mid','bad');
+  if(percent>=70) scoreBar.classList.add('ok');
+  else if(percent>=40) scoreBar.classList.add('mid');
+  else scoreBar.classList.add('bad');
+
+  detailsContainer.innerHTML = `
+    <table class="details-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Topic</th>
+          <th>Question</th>
+          <th>Your Ans</th>
+          <th>Correct</th>
+          <th>Explanation</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${detailsRows.join("")}
+      </tbody>
+    </table>
+  `;
+}
+document.getElementById('submitBtn').addEventListener('click', ()=>{
+  gradeQuiz();
+  statusText.textContent = "Submitted";
+});
+
+// Enable/Disable
+function disableAll(){
+  document.querySelectorAll('input[type="radio"]').forEach(el=>el.disabled=true);
+}
+function enableAll(){
+  document.querySelectorAll('input[type="radio"]').forEach(el=>el.disabled=false);
+}
+
+// Self-test tools
+document.getElementById('selfTestBtn').addEventListener('click', ()=>{
+  let ok=true;
+  QUESTIONS.forEach(q=>{
+    const nCorrect = q.options.filter(o=>o.correct).length;
+    if(nCorrect!==1) ok=false;
+  });
+  alert(ok ? "Self-test: each question has exactly one correct option." :
+              "Self-test: some questions don't have exactly one correct option.");
+});
+document.getElementById('fillCorrectBtn').addEventListener('click', ()=>{
+  QUESTIONS.forEach(q=>{
+    const input = document.querySelector(`input[name="${q.id}"][data-correct="true"]`);
+    if(input) input.checked=true;
+  });
+  saveAnswers();
+});
+document.getElementById('fillWrongBtn').addEventListener('click', ()=>{
+  QUESTIONS.forEach(q=>{
+    const wrongInput = document.querySelector(`input[name="${q.id}"][data-correct="false"]`);
+    if(wrongInput) wrongInput.checked=true;
+  });
+  saveAnswers();
+});
+document.getElementById('clearBtn').addEventListener('click', ()=>{
+  document.querySelectorAll('input[type="radio"]').forEach(i=>i.checked=false);
+  localStorage.removeItem(STORAGE_KEY);
+  scoreText.textContent="–";
+  correctCountEl.textContent="0";
+  wrongCountEl.textContent="0";
+  unansweredCountEl.textContent="0";
+  detailsContainer.innerHTML="";
+  scoreBar.style.width="0%";
+  statusText.textContent="Cleared";
+});
+
+// Print
+document.getElementById('printBtn').addEventListener('click', ()=>{
+  window.print();
+});
+
+// Initial render
+renderQuestions();
+restoreAnswers();
+remaining = parseInt(timeSelect.value,10) || 3000;
+updateTimerDisplay();
+</script>
+</body>
+</html>

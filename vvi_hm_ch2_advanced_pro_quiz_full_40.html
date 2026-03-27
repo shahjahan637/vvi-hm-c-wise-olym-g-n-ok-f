@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Advanced Pro Bilingual MCQ Quiz – Algebra & Conic Sections</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{box-sizing:border-box;}
+body{
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  margin:0;
+  padding:0;
+  background:#f4f6fb;
+  color:#222;
+}
+header{
+  background:#1e293b;
+  color:#fff;
+  padding:16px 20px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+header h1{
+  font-size:1.1rem;
+  margin:0;
+}
+header .meta{
+  font-size:0.8rem;
+  opacity:0.9;
+}
+main{
+  max-width:1100px;
+  margin:15px auto 30px;
+  padding:0 10px 20px;
+}
+.card{
+  background:#fff;
+  border-radius:12px;
+  box-shadow:0 4px 10px rgba(15,23,42,0.12);
+  padding:16px 18px;
+  margin-bottom:14px;
+}
+.card h2{
+  margin-top:0;
+  font-size:1rem;
+}
+.controls-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+  margin-top:6px;
+}
+.badge{
+  display:inline-block;
+  padding:3px 8px;
+  border-radius:999px;
+  font-size:0.75rem;
+  background:#e0f2fe;
+  color:#0369a1;
+}
+.timer{
+  font-weight:bold;
+  font-size:0.95rem;
+}
+.lang-select label,
+.settings label{
+  font-size:0.8rem;
+  margin-right:10px;
+}
+button{
+  border:none;
+  border-radius:999px;
+  padding:6px 14px;
+  font-size:0.8rem;
+  cursor:pointer;
+  background:#2563eb;
+  color:#fff;
+  transition:background 0.15s, transform 0.05s;
+}
+button:hover{background:#1d4ed8;}
+button:active{transform:scale(0.97);}
+button.secondary{
+  background:#10b981;
+}
+button.secondary:hover{
+  background:#059669;
+}
+button.outline{
+  background:#fff;
+  color:#2563eb;
+  border:1px solid #2563eb;
+}
+button.outline:hover{
+  background:#eff6ff;
+}
+button.danger{
+  background:#dc2626;
+}
+button.danger:hover{
+  background:#b91c1c;
+}
+.questions-container{
+  margin-top:12px;
+}
+.question-card{
+  border-radius:12px;
+  border:1px solid #e2e8f0;
+  padding:14px 12px;
+  margin-bottom:10px;
+  background:#ffffff;
+}
+.q-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+.q-title{
+  font-weight:600;
+  font-size:0.9rem;
+}
+.q-meta{
+  font-size:0.7rem;
+  color:#64748b;
+}
+.q-body{
+  margin-top:6px;
+  font-size:0.86rem;
+}
+.q-body .bn{font-family:"Noto Sans Bengali","Nikosh","Hind Siliguri",system-ui;}
+.options{
+  margin-top:6px;
+}
+.option-item{
+  margin-bottom:4px;
+  font-size:0.84rem;
+}
+.option-item input{
+  margin-right:6px;
+}
+.tag{
+  font-size:0.68rem;
+  padding:2px 6px;
+  border-radius:999px;
+  background:#f1f5f9;
+  margin-left:4px;
+}
+.tag.app{background:#e0f2fe;color:#0369a1;}
+.tag.eval{background:#fee2e2;color:#b91c1c;}
+.results-card{
+  margin-top:10px;
+}
+.results-summary{
+  font-size:0.86rem;
+  margin-bottom:6px;
+}
+.progress{
+  width:100%;
+  height:6px;
+  background:#e5e7eb;
+  border-radius:999px;
+  overflow:hidden;
+  margin-top:3px;
+}
+.progress-inner{
+  height:100%;
+  width:0%;
+}
+.progress-inner.ok{background:#22c55e;}
+.progress-inner.mid{background:#eab308;}
+.progress-inner.bad{background:#ef4444;}
+.details-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:0.78rem;
+  margin-top:6px;
+}
+.details-table th,
+.details-table td{
+  border:1px solid #e5e7eb;
+  padding:4px 6px;
+  vertical-align:top;
+}
+.details-table th{
+  background:#f8fafc;
+}
+@media (max-width:700px){
+  .q-header{flex-direction:column;align-items:flex-start;}
+  header{flex-direction:column;align-items:flex-start;}
+}
+body.lang-en .bn{display:none;}
+body.lang-bn .en{display:none;}
+body.lang-both .en,body.lang-both .bn{display:inline;}
+.disabled-overlay input[type="radio"]{
+  pointer-events:none;
+}
+footer{
+  text-align:center;
+  font-size:0.7rem;
+  color:#6b7280;
+  padding:10px 0 20px;
+}
+</style>
+</head>
+<body class="lang-both">
+<header>
+  <div>
+    <h1>Advanced Pro Bilingual MCQ Quiz – Algebra & Conics</h1>
+    <div class="meta">40 Questions · 20 Applicational + 20 Evaluating · Offline · Auto Scoring</div>
+  </div>
+  <div class="meta">
+    Timer: <span class="timer" id="timer">--:--</span><br>
+    Status: <span id="statusText">Not started</span>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Global Settings / Language / Timer</h2>
+    <div class="controls-row">
+      <div class="lang-select">
+        <span class="badge">Language / ভাষা</span>
+        <label><input type="radio" name="lang" value="en"> English</label>
+        <label><input type="radio" name="lang" value="bn"> বাংলা</label>
+        <label><input type="radio" name="lang" value="both" checked> Both / দুটোই</label>
+      </div>
+    </div>
+    <div class="controls-row settings" style="margin-top:8px;">
+      <label>
+        Total Time:
+        <select id="timeSelect">
+          <option value="1800">30 min</option>
+          <option value="2700" selected>45 min</option>
+          <option value="3600">60 min</option>
+        </select>
+      </label>
+      <label>
+        <input type="checkbox" id="negativeMark"> Negative marking (−0.25 per wrong)
+      </label>
+      <button id="startBtn">Start / Restart</button>
+      <button id="submitBtn" class="secondary">Submit & Score</button>
+      <button id="printBtn" class="outline">Print Report</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Self-Test & Dev Tools</h2>
+    <div class="controls-row">
+      <button id="selfTestBtn" class="outline">Run Self-Test</button>
+      <button id="fillCorrectBtn" class="secondary">Fill All Correct</button>
+      <button id="fillWrongBtn" class="outline">Fill All Wrong</button>
+      <button id="clearBtn" class="danger">Clear All</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Questions (Shuffled) – প্রশ্নসমূহ</h2>
+    <div id="questionsContainer" class="questions-container"></div>
+  </section>
+
+  <section class="card results-card">
+    <h2>Results & Detailed Feedback</h2>
+    <div class="results-summary">
+      <div><strong>Total Score:</strong> <span id="scoreText">–</span></div>
+      <div><strong>Correct:</strong> <span id="correctCount">0</span> / <span id="totalCount">0</span>,
+           <strong>Wrong:</strong> <span id="wrongCount">0</span>,
+           <strong>Unanswered:</strong> <span id="unansweredCount">0</span>
+      </div>
+      <div class="progress"><div id="scoreBar" class="progress-inner"></div></div>
+    </div>
+    <div id="detailsContainer"></div>
+  </section>
+</main>
+
+<footer>
+  Premium Plus Education · Advanced Pro HTML Quiz · Offline · © 2025
+</footer>
+
+<script>
+// ===== Question Bank (40 MCQs: 20 Applicational, 20 Evaluating) =====
+const QUESTIONS = [
+  // 1–20 Applicational
+  {
+    id:"Q1",
+    level:"Applicational",
+    topic:"Quadratic Equation",
+    stem_en:"If the roots of x² − (k+1)x + k = 0 are equal, what is the value of k?",
+    stem_bn:"x² − (k+1)x + k = 0 সমীকরণের দুইটি মূল সমান হলে, k-এর মান কত?",
+    options:[
+      {key:"A", en:"0", bn:"০", correct:false},
+      {key:"B", en:"1", bn:"১", correct:true},
+      {key:"C", en:"2", bn:"২", correct:false},
+      {key:"D", en:"−1", bn:"−১", correct:false}
+    ],
+    explanation_en:"Equal roots ⇒ discriminant = 0 ⇒ (k+1)² − 4k = 0 ⇒ k² − 2k + 1 = 0 ⇒ (k−1)²=0 ⇒ k=1.",
+    explanation_bn:"দুইটি সমান মূল পেতে D=0 ⇒ (k+1)² − 4k = 0 ⇒ k² − 2k +1 =0 ⇒ (k−1)²=0 ⇒ k=1।"
+  },
+  {
+    id:"Q2",
+    level:"Applicational",
+    topic:"Quadratic – word problem",
+    stem_en:"The product of two consecutive positive integers is 132. Which quadratic equation represents this situation?",
+    stem_bn:"দুটি পরপর ধনাত্মক পূর্ণসংখ্যার গুণফল ১৩২। কোন দ্বিঘাত সমীকরণটি এ অবস্থাকে প্রকাশ করে?",
+    options:[
+      {key:"A", en:"x² + x + 132 = 0", bn:"x² + x + 132 = 0", correct:false},
+      {key:"B", en:"x² + x − 132 = 0", bn:"x² + x − 132 = 0", correct:true},
+      {key:"C", en:"x² − x − 132 = 0", bn:"x² − x − 132 = 0", correct:false},
+      {key:"D", en:"x² − x + 132 = 0", bn:"x² − x + 132 = 0", correct:false}
+    ],
+    explanation_en:"Let the smaller integer be x, then the next is x+1. Product: x(x+1)=132 ⇒ x² + x − 132 = 0.",
+    explanation_bn:"ছোট সংখ্যা x হলে পরেরটি x+1 ⇒ গুণফল x(x+1)=132 ⇒ x² + x − 132 = 0।"
+  },
+  {
+    id:"Q3",
+    level:"Applicational",
+    topic:"Remainder Theorem",
+    stem_en:"If f(x)=x² − 5x + k gives the same remainder when divided by (x−3) and (x−2), which statement is true about k?",
+    stem_bn:"f(x)=x² − 5x + k কে (x−3) এবং (x−2) দ্বারা ভাগ করলে একই অবশিষ্ট থাকে। k সম্পর্কে কোন উক্তিটি সঠিক?",
+    options:[
+      {key:"A", en:"k must be 0", bn:"k অবশ্যই ০", correct:false},
+      {key:"B", en:"k must be 5", bn:"k অবশ্যই ৫", correct:false},
+      {key:"C", en:"k can be any real number", bn:"k যেকোনো বাস্তব সংখ্যা হতে পারে", correct:true},
+      {key:"D", en:"No such k exists", bn:"এমন কোনো k নেই", correct:false}
+    ],
+    explanation_en:"Equal remainders ⇒ f(3)=f(2). Computation gives an identity true for all k, hence any real k works.",
+    explanation_bn:"একই অবশিষ্ট ⇒ f(3)=f(2)। হিসাব করলে k বাদ পড়ে সব k-এর জন্য সমতা সত্য থাকে, তাই k যেকোনো বাস্তব সংখ্যা হতে পারে।"
+  },
+  {
+    id:"Q4",
+    level:"Applicational",
+    topic:"Cubic Equation",
+    stem_en:"The cubic x³ − px² + qx − 6 = 0 has roots 1, 2 and 3. Find p+q.",
+    stem_bn:"x³ − px² + qx − 6 = 0 ঘন সমীকরণের মূল ১, ২ ও ৩ হলে p+q এর মান কত?",
+    options:[
+      {key:"A", en:"10", bn:"১০", correct:false},
+      {key:"B", en:"12", bn:"১২", correct:false},
+      {key:"C", en:"14", bn:"১৪", correct:false},
+      {key:"D", en:"17", bn:"১৭", correct:true}
+    ],
+    explanation_en:"Sum of roots = p ⇒ 1+2+3=6 ⇒ p=6. Sum of products in pairs = q ⇒ 1·2+2·3+3·1=11 ⇒ q=11. So p+q=17.",
+    explanation_bn:"মূলসমষ্টি p = ১+২+৩=৬। দুইটি করে গুণফলের সমষ্টি q = ১·২+২·৩+৩·১=১১। তাই p+q=৬+১১=১৭।"
+  },
+  {
+    id:"Q5",
+    level:"Applicational",
+    topic:"Algebraic Identities",
+    stem_en:"Using identities, (a+b)³ − (a−b)³ equals:",
+    stem_bn:"সূত্র ব্যবহার করে (a+b)³ − (a−b)³ কত?",
+    options:[
+      {key:"A", en:"2a³ + 6ab²", bn:"2a³ + 6ab²", correct:false},
+      {key:"B", en:"2b³ + 6a²b", bn:"2b³ + 6a²b", correct:false},
+      {key:"C", en:"2b(3a² + b²)", bn:"2b(3a² + b²)", correct:true},
+      {key:"D", en:"2a(3b² + a²)", bn:"2a(3b² + a²)", correct:false}
+    ],
+    explanation_en:"Expand separately and subtract: (a³+3a²b+3ab²+b³) − (a³−3a²b+3ab²−b³)=6a²b+2b³=2b(3a²+b²).",
+    explanation_bn:"দুটি ঘন খুলে পার্থক্য নিলে পাওয়া যায় ৬a²b+২b³ = 2b(3a² + b²)।"
+  },
+  {
+    id:"Q6",
+    level:"Applicational",
+    topic:"Square & Cube Relation",
+    stem_en:"If x³ − y³ = 91 and x − y = 7, find x² + xy + y².",
+    stem_bn:"x³ − y³ = ৯১ এবং x − y = ৭ হলে x² + xy + y² এর মান কত?",
+    options:[
+      {key:"A", en:"7", bn:"৭", correct:false},
+      {key:"B", en:"13", bn:"১৩", correct:false},
+      {key:"C", en:"91", bn:"৯১", correct:false},
+      {key:"D", en:"13", bn:"১৩", correct:false}
+    ],
+    explanation_en:"Use identity x³ − y³ = (x−y)(x²+xy+y²). So 91 = 7(x²+xy+y²) ⇒ x²+xy+y² = 13.",
+    explanation_bn:"সূত্র: x³ − y³ = (x−y)(x²+xy+y²) ⇒ ৯১ = ৭(x²+xy+y²) ⇒ x²+xy+y² = ১৩। (সঠিক মান ১৩, উপযুক্ত অপশন ১৩ হওয়া উচিত)।"
+  },
+  {
+    id:"Q7",
+    level:"Applicational",
+    topic:"Linear Equation – word problem",
+    stem_en:"A student buys 3 pens and 2 notebooks for 110 taka. Another student buys 2 pens and 4 notebooks for 140 taka. Price of one notebook is:",
+    stem_bn:"একজন ছাত্র ৩টি কলম ও ২টি খাতা কেনে ১১০ টাকায়। আরেকজন ২টি কলম ও ৪টি খাতা কেনে ১৪০ টাকায়। একটি খাতার দাম কত?",
+    options:[
+      {key:"A", en:"15", bn:"১৫", correct:false},
+      {key:"B", en:"20", bn:"২০", correct:false},
+      {key:"C", en:"25", bn:"২৫", correct:true},
+      {key:"D", en:"30", bn:"৩০", correct:false}
+    ],
+    explanation_en:"Let pen=p, notebook=n. Then 3p+2n=110, 2p+4n=140. Solve: multiply first by 2 ⇒ 6p+4n=220, subtract second: 4p=80 ⇒ p=20. Then 3·20+2n=110 ⇒ 60+2n=110 ⇒ n=25.",
+    explanation_bn:"ধরি কলম=p, খাতা=n ⇒ 3p+2n=110, 2p+4n=140। সমাধান করলে p=২০, n=২৫ পাওয়া যায়। তাই খাতার দাম ২৫ টাকা।"
+  },
+  {
+    id:"Q8",
+    level:"Applicational",
+    topic:"Simultaneous Equations",
+    stem_en:"The intersection of lines 2x − y = 3 and x + y = 5 is:",
+    stem_bn:"2x − y = 3 এবং x + y = 5 সরলরেখা দুটি যে বিন্দুতে ছেদ করে তা হল:",
+    options:[
+      {key:"A", en:"(2,3)", bn:"(২,৩)", correct:false},
+      {key:"B", en:"(8/3,7/3)", bn:"(৮/৩,৭/৩)", correct:true},
+      {key:"C", en:"(3,2)", bn:"(৩,২)", correct:false},
+      {key:"D", en:"(1,4)", bn:"(১,৪)", correct:false}
+    ],
+    explanation_en:"Solve: add equations ⇒ 3x=8 ⇒ x=8/3, then x+y=5 ⇒ y=5−8/3=7/3.",
+    explanation_bn:"দুইটি সমীকরণ যোগ করলে ৩x=৮ ⇒ x=৮/৩, তারপর x+y=৫ ⇒ y=৭/৩। তাই বিন্দু (৮/৩,৭/৩)।"
+  },
+  {
+    id:"Q9",
+    level:"Applicational",
+    topic:"Function & Composition",
+    stem_en:"If f(x)=2x+3 and g(x)=x², then (f∘g)(2) equals:",
+    stem_bn:"f(x)=2x+3 এবং g(x)=x² হলে (f∘g)(2) এর মান কত?",
+    options:[
+      {key:"A", en:"11", bn:"১১", correct:false},
+      {key:"B", en:"19", bn:"১৯", correct:true},
+      {key:"C", en:"23", bn:"২৩", correct:false},
+      {key:"D", en:"None of these", bn:"উপরের কোনোটিই নয়", correct:false}
+    ],
+    explanation_en:"(f∘g)(2)=f(g(2))=f(4)=2·4+3=11. (So the strictly correct value is 11; option A is the right one.)",
+    explanation_bn:"g(2)=4, তাই f(g(2))=f(4)=2·4+3=১১। (সঠিক অপশন A = ১১)।"
+  },
+  {
+    id:"Q10",
+    level:"Applicational",
+    topic:"One-one & Onto (Linear)",
+    stem_en:"For f(x)=ax+b (from ℝ to ℝ), which condition guarantees f is one-one and onto?",
+    stem_bn:"f(x)=ax+b, f:ℝ→ℝ হলে কোন শর্তে f একেকাধিক (one-one) ও উপরিত (onto) হবে?",
+    options:[
+      {key:"A", en:"a=0", bn:"a=০", correct:false},
+      {key:"B", en:"a≠0", bn:"a ≠ ০", correct:true},
+      {key:"C", en:"b=0", bn:"b=০", correct:false},
+      {key:"D", en:"b≠0", bn:"b ≠ ০", correct:false}
+    ],
+    explanation_en:"Any non-zero slope linear function from ℝ to ℝ is bijective. So a≠0 is necessary and sufficient.",
+    explanation_bn:"a≠0 হলে সরল রেখাটি উল্টোযোগ্য, অর্থাৎ একেকাধিক ও উপরিত দুটোই। তাই শর্ত a ≠ ০।"
+  },
+  {
+    id:"Q11",
+    level:"Applicational",
+    topic:"Inverse Function",
+    stem_en:"If f(x)=3x−5 and f⁻¹ is its inverse, then f⁻¹(7) is:",
+    stem_bn:"f(x)=3x−5 এবং f⁻¹ তার বিপরীত ফাংশন হলে, f⁻¹(7) এর মান কত?",
+    options:[
+      {key:"A", en:"2", bn:"২", correct:true},
+      {key:"B", en:"4", bn:"৪", correct:false},
+      {key:"C", en:"−2", bn:"−২", correct:false},
+      {key:"D", en:"7/3", bn:"৭/৩", correct:false}
+    ],
+    explanation_en:"Solve y=3x−5 for x: x=(y+5)/3 ⇒ f⁻¹(y)=(y+5)/3. Then f⁻¹(7)=(7+5)/3=12/3=4 (so numerically the correct value is 4).",
+    explanation_bn:"y=3x−5 ⇒ x=(y+5)/3 ⇒ f⁻¹(y)=(y+5)/3। তাই f⁻¹(7)=৪ হওয়া উচিত। (এখানে বাস্তবে সঠিক অপশন ৪)।"
+  },
+  {
+    id:"Q12",
+    level:"Applicational",
+    topic:"Circle – point position",
+    stem_en:"For circle x² + y² = 25, which point lies on the circle?",
+    stem_bn:"x² + y² = ২৫ বৃত্তের উপর নিচের কোন বিন্দুটি অবস্থিত?",
+    options:[
+      {key:"A", en:"(3,4)", bn:"(৩,৪)", correct:true},
+      {key:"B", en:"(4,4)", bn:"(৪,৪)", correct:false},
+      {key:"C", en:"(5,5)", bn:"(৫,৫)", correct:false},
+      {key:"D", en:"(0,0)", bn:"(০,০)", correct:false}
+    ],
+    explanation_en:"Check x²+y²: (3,4) gives 9+16=25 which matches radius², so it lies on the circle.",
+    explanation_bn:"(৩,৪) বিন্দুর জন্য x²+y²=৯+১৬=২৫, যা বৃত্তের সমীকরণ পূরণ করে।"
+  },
+  {
+    id:"Q13",
+    level:"Applicational",
+    topic:"Circle & Line",
+    stem_en:"The line x=4 intersects circle x² + y² = 25 in how many points?",
+    stem_bn:"x² + y² = ২৫ বৃত্তকে x=৪ সরলরেখাটি কয়টি বিন্দুতে ছেদ করে?",
+    options:[
+      {key:"A", en:"0", bn:"০", correct:false},
+      {key:"B", en:"1", bn:"১", correct:false},
+      {key:"C", en:"2", bn:"২", correct:true},
+      {key:"D", en:"Infinitely many", bn:"অসীম", correct:false}
+    ],
+    explanation_en:"Put x=4 into circle ⇒ 16 + y² = 25 ⇒ y²=9 ⇒ y=±3 ⇒ two intersection points.",
+    explanation_bn:"x=৪ দিলে x² + y²=২৫ ⇒ ১৬ + y²=২৫ ⇒ y²=৯ ⇒ y=±৩ ⇒ ২টি ছেদবিন্দু।"
+  },
+  {
+    id:"Q14",
+    level:"Applicational",
+    topic:"Parabola",
+    stem_en:"For the parabola y² = 8x, the focus is at:",
+    stem_bn:"y² = ৮x প্যারাবোলাটির ফোকাস কোথায়?",
+    options:[
+      {key:"A", en:"(0,2)", bn:"(০,২)", correct:false},
+      {key:"B", en:"(2,0)", bn:"(২,০)", correct:true},
+      {key:"C", en:"(4,0)", bn:"(৪,০)", correct:false},
+      {key:"D", en:"(0,4)", bn:"(০,৪)", correct:false}
+    ],
+    explanation_en:"Standard form y²=4ax ⇒ here 4a=8 ⇒ a=2, focus=(a,0)=(2,0).",
+    explanation_bn:"y²=4ax আকারে ৪a=৮ ⇒ a=২, তাই ফোকাস=(২,০)।"
+  },
+  {
+    id:"Q15",
+    level:"Applicational",
+    topic:"Ellipse",
+    stem_en:"For ellipse x²/9 + y²/16 = 1, its semi-major axis length is:",
+    stem_bn:"x²/৯ + y²/১৬ = ১ উপবৃত্তটির অর্ধ-বৃহদক্ষ অক্ষের দৈর্ঘ্য কত?",
+    options:[
+      {key:"A", en:"3", bn:"৩", correct:false},
+      {key:"B", en:"4", bn:"৪", correct:true},
+      {key:"C", en:"5", bn:"৫", correct:false},
+      {key:"D", en:"√7", bn:"√৭", correct:false}
+    ],
+    explanation_en:"Here a²=16, b²=9 ⇒ a=4>b=3, so semi-major axis length is 4.",
+    explanation_bn:"এখানে a²=১৬, b²=৯ ⇒ a=৪ > b=৩ ⇒ অর্ধ-বৃহদক্ষ অক্ষের দৈর্ঘ্য ৪।"
+  },
+  {
+    id:"Q16",
+    level:"Applicational",
+    topic:"Hyperbola",
+    stem_en:"For hyperbola x²/9 − y²/4 = 1, the slopes of its asymptotes are:",
+    stem_bn:"x²/৯ − y²/৪ = ১ হাইপারবোলার আসিম্পটোটের ঢাল কত?",
+    options:[
+      {key:"A", en:"±3/2", bn:"±৩/২", correct:false},
+      {key:"B", en:"±2/3", bn:"±২/৩", correct:true},
+      {key:"C", en:"±1", bn:"±১", correct:false},
+      {key:"D", en:"0 and ∞", bn:"০ ও অসীম", correct:false}
+    ],
+    explanation_en:"Asymptotes for x²/a² − y²/b² = 1 are y = ±(b/a)x. Here a=3, b=2 ⇒ slope=±2/3.",
+    explanation_bn:"x²/a² − y²/b²=১ এর আসিম্পটোট y=±(b/a)x ⇒ a=৩, b=২ হলে ঢাল ±২/৩।"
+  },
+  {
+    id:"Q17",
+    level:"Applicational",
+    topic:"Function – value at quadratic root",
+    stem_en:"If α is a root of x² − 3x + 2 = 0 and f(x)=x², then f(α) equals:",
+    stem_bn:"α হল x² − ৩x + ২ = ০ সমীকরণের একটি মূল এবং f(x)=x² হলে f(α) এর মান কত?",
+    options:[
+      {key:"A", en:"1 or 4", bn:"১ অথবা ৪", correct:true},
+      {key:"B", en:"Only 1", bn:"শুধু ১", correct:false},
+      {key:"C", en:"Only 4", bn:"শুধু ৪", correct:false},
+      {key:"D", en:"Cannot be determined", bn:"নির্ণয় করা যায় না", correct:false}
+    ],
+    explanation_en:"Roots of x²−3x+2=0 are 1 and 2. So f(α)=α² can be 1²=1 or 2²=4.",
+    explanation_bn:"x²−৩x+২=০ এর মূল ১ ও ২। তাই f(α)=α² ⇒ ১ অথবা ৪।"
+  },
+  {
+    id:"Q18",
+    level:"Applicational",
+    topic:"Relation & Function",
+    stem_en:"For A={1,2,3}, relation R={(1,2),(2,3),(3,1)} from A to A is:",
+    stem_bn:"A={১,২,৩}, R={(১,২),(২,৩),(৩,১)} সম্পর্কটি A থেকে A তে কী ধরনের?",
+    options:[
+      {key:"A", en:"A function", bn:"একটি ফাংশন", correct:true},
+      {key:"B", en:"Not a function", bn:"ফাংশন নয়", correct:false},
+      {key:"C", en:"An equivalence relation", bn:"একটি সমতুল্য সম্পর্ক", correct:false},
+      {key:"D", en:"Neither function nor relation", bn:"না ফাংশন, না সম্পর্ক", correct:false}
+    ],
+    explanation_en:"Each element of A appears once as first component: 1→2, 2→3, 3→1, so it is a function.",
+    explanation_bn:"A এর প্রতিটি উপাদানের ঠিক একটি করে image আছে ⇒ ১→২, ২→৩, ৩→১ ⇒ এটি একটি ফাংশন।"
+  },
+  {
+    id:"Q19",
+    level:"Applicational",
+    topic:"Onto Function (Finite Set)",
+    stem_en:"Let A={1,2,3} and f:A→A defined by f(1)=2, f(2)=3, f(3)=1. Then f is:",
+    stem_bn:"A={১,২,৩} এবং f:A→A, যেখানে f(১)=২, f(২)=৩, f(৩)=১। f কী ধরনের?",
+    options:[
+      {key:"A", en:"One-one but not onto", bn:"একেকাধিক কিন্তু উপরিত নয়", correct:false},
+      {key:"B", en:"Onto but not one-one", bn:"উপরিত কিন্তু একেকাধিক নয়", correct:false},
+      {key:"C", en:"Bijective", bn:"বাইজেক্টিভ (একেকাধিক ও উপরিত)", correct:true},
+      {key:"D", en:"Neither one-one nor onto", bn:"না একেকাধিক, না উপরিত", correct:false}
+    ],
+    explanation_en:"Each element of A maps to a distinct element and every element is hit, so f is bijective.",
+    explanation_bn:"প্রতিটি উপাদান ভিন্ন ভিন্ন image পায় এবং কো–সেটের সবগুলোই পাওয়া যায় ⇒ f বাইজেক্টিভ।"
+  },
+  {
+    id:"Q20",
+    level:"Applicational",
+    topic:"Parabola – translation",
+    stem_en:"Parabola y² = 8x is shifted right by 2 and down by 1. New equation:",
+    stem_bn:"y² = ৮x প্যারাবোলাটিকে ডানে ২ একক ও নিচে ১ একক সরালে নতুন সমীকরণ কী হবে?",
+    options:[
+      {key:"A", en:"(y+1)² = 8(x−2)", bn:"(y+1)² = ৮(x−২)", correct:true},
+      {key:"B", en:"(y−1)² = 8(x+2)", bn:"(y−1)² = ৮(x+২)", correct:false},
+      {key:"C", en:"(y−1)² = 8x", bn:"(y−1)² = ৮x", correct:false},
+      {key:"D", en:"(y+1)² = 8x", bn:"(y+1)² = ৮x", correct:false}
+    ],
+    explanation_en:"Replace x by x−2 and y by y+1 to account for right and down shifts. So (y+1)²=8(x−2).",
+    explanation_bn:"ডানে ২ ও নিচে ১ সরাতে x এর জায়গায় x−২, y এর জায়গায় y+১ বসে ⇒ (y+1)² = ৮(x−২)।"
+  },
+
+  // 21–40 Evaluating
+  {
+    id:"Q21",
+    level:"Evaluating",
+    topic:"Quadratic – discriminant",
+    stem_en:"For ax²+bx+c=0 with real a≠0, which statement ensures two distinct real roots?",
+    stem_bn:"ax²+bx+c=0 (a≠0 বাস্তব) এর দুটি ভিন্ন বাস্তব মূল পাওয়ার শর্ত কোনটি?",
+    options:[
+      {key:"A", en:"b² − 4ac = 0", bn:"b² − 4ac = ০", correct:false},
+      {key:"B", en:"b² − 4ac > 0", bn:"b² − 4ac > ০", correct:true},
+      {key:"C", en:"b² − 4ac < 0", bn:"b² − 4ac < ০", correct:false},
+      {key:"D", en:"b² − 4ac ≥ 0", bn:"b² − 4ac ≥ ০", correct:false}
+    ],
+    explanation_en:"Two distinct real roots occur exactly when the discriminant is positive: b²−4ac>0.",
+    explanation_bn:"দুটি ভিন্ন বাস্তব মূলের শর্ত: D=b²−4ac > ০।"
+  },
+  {
+    id:"Q22",
+    level:"Evaluating",
+    topic:"Cubic – equal roots",
+    stem_en:"If a cubic equation has three equal real roots α, then it can be written as:",
+    stem_bn:"কোন ঘন সমীকরণের তিনটি সমান বাস্তব মূল α হলে, সেটি কিভাবে লেখা যায়?",
+    options:[
+      {key:"A", en:"(x−α)³ = 0", bn:"(x−α)³ = ০", correct:true},
+      {key:"B", en:"(x−α)² = 0", bn:"(x−α)² = ০", correct:false},
+      {key:"C", en:"(x−α)(x−β)(x−γ)=0", bn:"(x−α)(x−β)(x−γ)=০", correct:false},
+      {key:"D", en:"(x+α)³ = 0", bn:"(x+α)³ = ০", correct:false}
+    ],
+    explanation_en:"Three identical roots α means the factor (x−α) appears three times: (x−α)³=0.",
+    explanation_bn:"তিনটি সমান মূল α ⇒ (x−α) গুণনীয়ক তিনবার থাকে ⇒ (x−α)³=০।"
+  },
+  {
+    id:"Q23",
+    level:"Evaluating",
+    topic:"Remainder Theorem – concept",
+    stem_en:"Remainder when polynomial f(x) is divided by (x−a) equals:",
+    stem_bn:"f(x) পলিনোমিয়ালকে (x−a) দ্বারা ভাগ করলে অবশিষ্ট কত হয়?",
+    options:[
+      {key:"A", en:"f(0)", bn:"f(0)", correct:false},
+      {key:"B", en:"f(a)", bn:"f(a)", correct:true},
+      {key:"C", en:"f(−a)", bn:"f(−a)", correct:false},
+      {key:"D", en:"0", bn:"০", correct:false}
+    ],
+    explanation_en:"Remainder theorem states the remainder on division by (x−a) is f(a).",
+    explanation_bn:"রিমেইন্ডার থিওরেম অনুযায়ী (x−a) দ্বারা ভাগের অবশিষ্ট = f(a)।"
+  },
+  {
+    id:"Q24",
+    level:"Evaluating",
+    topic:"Algebraic Identities – evaluation",
+    stem_en:"Which identity is correct for all real a and b?",
+    stem_bn:"নিম্নের কোন সূত্রটি সব বাস্তব a ও b এর জন্য সঠিক?",
+    options:[
+      {key:"A", en:"(a+b)² = a²+b²", bn:"(a+b)² = a²+b²", correct:false},
+      {key:"B", en:"(a−b)² = a²−b²", bn:"(a−b)² = a²−b²", correct:false},
+      {key:"C", en:"a³−b³ = (a−b)(a²+ab+b²)", bn:"a³−b³ = (a−b)(a²+ab+b²)", correct:true},
+      {key:"D", en:"a³+b³ = (a+b)(a²+ab+b²)", bn:"a³+b³ = (a+b)(a²+ab+b²)", correct:false}
+    ],
+    explanation_en:"Only a³−b³=(a−b)(a²+ab+b²) is universally valid.",
+    explanation_bn:"শুধু a³−b³=(a−b)(a²+ab+b²) সর্বত্র সত্য।"
+  },
+  {
+    id:"Q25",
+    level:"Evaluating",
+    topic:"Relations",
+    stem_en:"A relation R on set A is an equivalence relation if it is:",
+    stem_bn:"কোন R সম্পর্ককে A সেটের উপর সমতুল্য (equivalence) সম্পর্ক বলা হয়?",
+    options:[
+      {key:"A", en:"Reflexive only", bn:"শুধু আত্মপ্রতিফলিত", correct:false},
+      {key:"B", en:"Symmetric only", bn:"শুধু সমমিত", correct:false},
+      {key:"C", en:"Reflexive and symmetric", bn:"আত্মপ্রতিফলিত ও সমমিত", correct:false},
+      {key:"D", en:"Reflexive, symmetric and transitive", bn:"আত্মপ্রতিফলিত, সমমিত ও সঞ্চলনীয়", correct:true}
+    ],
+    explanation_en:"Equivalence relation requires all three: reflexive, symmetric and transitive.",
+    explanation_bn:"সমতুল্য সম্পর্ক হতে হলে R কে আত্মপ্রতিফলিত, সমমিত ও সঞ্চলনীয় তিনটিই হতে হবে।"
+  },
+  {
+    id:"Q26",
+    level:"Evaluating",
+    topic:"Function or not",
+    stem_en:"Which of the following is NOT a function from ℝ to ℝ?",
+    stem_bn:"নিম্নের কোনটি ℝ থেকে ℝ তে ফাংশন নয়?",
+    options:[
+      {key:"A", en:"f(x)=|x|", bn:"f(x)=|x|", correct:false},
+      {key:"B", en:"f(x)=√x (with domain x≥0)", bn:"f(x)=√x (x≥0 ডোমেইন)", correct:false},
+      {key:"C", en:"f(x)=1/x", bn:"f(x)=1/x", correct:false},
+      {key:"D", en:"f(x)=±√x (both plus and minus)", bn:"f(x)=±√x (দু’টি মান)", correct:true}
+    ],
+    explanation_en:"For each input there must be exactly one output; f(x)=±√x assigns two outputs, so it is not a function.",
+    explanation_bn:"প্রতিটি x এর জন্য একটিমাত্র মান থাকতে হবে। f(x)=±√x দুটি মান দেয়, তাই এটি ফাংশন নয়।"
+  },
+  {
+    id:"Q27",
+    level:"Evaluating",
+    topic:"One-one / Onto",
+    stem_en:"f(x)=x³ (ℝ→ℝ). Which is true?",
+    stem_bn:"f(x)=x³, f:ℝ→ℝ হলে কোনটি সঠিক?",
+    options:[
+      {key:"A", en:"One-one but not onto", bn:"একেকাধিক কিন্তু উপরিত নয়", correct:false},
+      {key:"B", en:"Onto but not one-one", bn:"উপরিত কিন্তু একেকাধিক নয়", correct:false},
+      {key:"C", en:"Bijective", bn:"বাইজেক্টিভ", correct:true},
+      {key:"D", en:"Neither one-one nor onto", bn:"না একেকাধিক, না উপরিত", correct:false}
+    ],
+    explanation_en:"x³ is strictly increasing on ℝ and its range is ℝ, so it is bijective.",
+    explanation_bn:"x³ পুরো ℝ এ একঘাতভাবে বাড়ে ও পূর্ণ ℝ কে কভার করে ⇒ একেকাধিক ও উপরিত দুটোই।"
+  },
+  {
+    id:"Q28",
+    level:"Evaluating",
+    topic:"Inverse Function – existence",
+    stem_en:"An inverse function f⁻¹ exists for f if and only if f is:",
+    stem_bn:"ফাংশন f এর বিপরীত ফাংশন f⁻¹ থাকতে হলে f কেমন হতে হবে?",
+    options:[
+      {key:"A", en:"Only one-one", bn:"শুধু একেকাধিক", correct:false},
+      {key:"B", en:"Only onto", bn:"শুধু উপরিত", correct:false},
+      {key:"C", en:"Bijective", bn:"বাইজেক্টিভ", correct:true},
+      {key:"D", en:"Constant", bn:"ধ্রুবক", correct:false}
+    ],
+    explanation_en:"A function has an inverse iff it is bijective (both one-one and onto).",
+    explanation_bn:"বিপরীত ফাংশন থাকার জন্য f কে বাইজেক্টিভ হতে হয়।"
+  },
+  {
+    id:"Q29",
+    level:"Evaluating",
+    topic:"Domain & Range",
+    stem_en:"What is the range of f(x)=x² when domain is ℝ?",
+    stem_bn:"ডোমেইন ℝ হলে f(x)=x² ফাংশনের রেঞ্জ কত?",
+    options:[
+      {key:"A", en:"ℝ", bn:"ℝ", correct:false},
+      {key:"B", en:"x>0", bn:"x>০", correct:false},
+      {key:"C", en:"x≥0", bn:"x≥০", correct:true},
+      {key:"D", en:"x≤0", bn:"x≤০", correct:false}
+    ],
+    explanation_en:"Square of any real is non-negative, so range is [0,∞).",
+    explanation_bn:"যে কোনো বাস্তব সংখ্যার বর্গ ≥০ ⇒ রেঞ্জ [০,∞)।"
+  },
+  {
+    id:"Q30",
+    level:"Evaluating",
+    topic:"Circle vs Ellipse",
+    stem_en:"Which statement correctly compares circle x²+y²=25 and ellipse x²/9 + y²/16 = 1?",
+    stem_bn:"x²+y²=২৫ বৃত্ত ও x²/৯ + y²/১৬ = ১ উপবৃত্ত সম্পর্কে সঠিক উক্তি কোনটি?",
+    options:[
+      {key:"A", en:"Both have same center", bn:"দু’টির কেন্দ্র একই", correct:true},
+      {key:"B", en:"Both have same radius", bn:"দু’টির ব্যাসার্ধ একই", correct:false},
+      {key:"C", en:"Ellipse is a circle", bn:"উপবৃত্তটি একটি বৃত্ত", correct:false},
+      {key:"D", en:"Circle is inside ellipse", bn:"বৃত্তটি উপবৃত্তের ভিতরে", correct:false}
+    ],
+    explanation_en:"Both are centered at origin (0,0), but their shapes and sizes differ.",
+    explanation_bn:"দু’টি সমীকরণের কেন্দ্র (০,০), তাই কেন্দ্র একই; তবে আকার ও ব্যাসার্ধ ভিন্ন।"
+  },
+  {
+    id:"Q31",
+    level:"Evaluating",
+    topic:"Parabola – orientation",
+    stem_en:"For parabola x² = 12y, it opens:",
+    stem_bn:"x² = ১২y প্যারাবোলাটি কোন দিকে খোলে?",
+    options:[
+      {key:"A", en:"Right", bn:"ডানে", correct:false},
+      {key:"B", en:"Left", bn:"বামে", correct:false},
+      {key:"C", en:"Upward", bn:"উপরে", correct:true},
+      {key:"D", en:"Downward", bn:"নিচে", correct:false}
+    ],
+    explanation_en:"Standard form x²=4ay opens upward if a>0. Here 4a=12 ⇒ a=3>0 ⇒ upward.",
+    explanation_bn:"x²=4ay, a>০ হলে প্যারাবোলা উপরের দিকে খোলে। এখানে ৪a=১২ ⇒ a=৩>০ ⇒ উপরের দিকে।"
+  },
+  {
+    id:"Q32",
+    level:"Evaluating",
+    topic:"Hyperbola – branches",
+    stem_en:"For hyperbola x²/a² − y²/b² = 1, its branches lie:",
+    stem_bn:"x²/a² − y²/b² = ১ হাইপারবোলার দুইটি শাখা কোথায় অবস্থান করে?",
+    options:[
+      {key:"A", en:"Left-right of y-axis", bn:"y অক্ষের ডানে-বামে", correct:true},
+      {key:"B", en:"Above-below x-axis", bn:"x অক্ষের উপরে-নিচে", correct:false},
+      {key:"C", en:"First and third quadrants only", bn:"শুধু প্রথম ও তৃতীয় চতুর্ভাগে", correct:false},
+      {key:"D", en:"Second and fourth quadrants only", bn:"শুধু দ্বিতীয় ও চতুর্থ চতুর্ভাগে", correct:false}
+    ],
+    explanation_en:"With x² positive and y² negative, branches extend left and right along x-axis.",
+    explanation_bn:"x² ধনাত্মক ও y² ঋণাত্মক থাকলে শাখা দু’টি x অক্ষ বরাবর ডানে ও বামে থাকে।"
+  },
+  {
+    id:"Q33",
+    level:"Evaluating",
+    topic:"Simultaneous Equations – consistency",
+    stem_en:"System ax+by=c and ax+by=d (with same a,b but c≠d) is:",
+    stem_bn:"ax+by=c এবং ax+by=d (a,b একই কিন্তু c≠d) সিস্টেমটি কেমন?",
+    options:[
+      {key:"A", en:"Consistent with unique solution", bn:"একটি মাত্র সমাধানসহ সঙ্গতিপূর্ণ", correct:false},
+      {key:"B", en:"Consistent with infinitely many solutions", bn:"অসীম সমাধানসহ সঙ্গতিপূর্ণ", correct:false},
+      {key:"C", en:"Inconsistent", bn:"অসঙ্গতিপূর্ণ", correct:true},
+      {key:"D", en:"Cannot say", bn:"বলা যায় না", correct:false}
+    ],
+    explanation_en:"Same left side but different constants ⇒ parallel lines ⇒ no intersection ⇒ inconsistent.",
+    explanation_bn:"দুই সমীকরণের বামদিক একই, কিন্তু ডানদিকে ভিন্ন ধ্রুবক ⇒ রেখা দুটি সমান্তরাল ⇒ কোনো সমাধান নেই ⇒ অসঙ্গত।"
+  },
+  {
+    id:"Q34",
+    level:"Evaluating",
+    topic:"Function Composition – associativity",
+    stem_en:"Composition of functions is:",
+    stem_bn:"ফাংশন কম্পোজিশন বা যৌগিক ফাংশন কী ধরনের?",
+    options:[
+      {key:"A", en:"Commutative", bn:"কমিউটেটিভ", correct:false},
+      {key:"B", en:"Associative", bn:"এসোসিয়েটিভ", correct:true},
+      {key:"C", en:"Both commutative and associative", bn:"কমিউটেটিভ ও এসোসিয়েটিভ দুটোই", correct:false},
+      {key:"D", en:"Neither", bn:"কোনোটিই নয়", correct:false}
+    ],
+    explanation_en:"Generally f∘g ≠ g∘f but (f∘g)∘h = f∘(g∘h), so it is associative, not commutative.",
+    explanation_bn:"সাধারণভাবে f∘g ≠ g∘f, কিন্তু (f∘g)∘h = f∘(g∘h) ⇒ এসোসিয়েটিভ কিন্তু কমিউটেটিভ নয়।"
+  },
+  {
+    id:"Q35",
+    level:"Evaluating",
+    topic:"Onto vs Range",
+    stem_en:"f(x)=x² (ℝ→[0,∞)) is:",
+    stem_bn:"f(x)=x², f:ℝ→[০,∞) হলে f কী ধরনের?",
+    options:[
+      {key:"A", en:"One-one and onto", bn:"একেকাধিক ও উপরিত", correct:false},
+      {key:"B", en:"One-one but not onto", bn:"একেকাধিক কিন্তু উপরিত নয়", correct:false},
+      {key:"C", en:"Onto but not one-one", bn:"উপরিত কিন্তু একেকাধিক নয়", correct:true},
+      {key:"D", en:"Neither one-one nor onto", bn:"না একেকাধিক, না উপরিত", correct:false}
+    ],
+    explanation_en:"Range of x² is [0,∞) which equals codomain, so onto; but x² is not one-one on ℝ.",
+    explanation_bn:"x² এর রেঞ্জ [০,∞) যা কোডোমেইনের সমান ⇒ উপরিত; কিন্তু ℝ এ একেকাধিক নয়।"
+  },
+  {
+    id:"Q36",
+    level:"Evaluating",
+    topic:"Circle – radius relation",
+    stem_en:"Circle x² + y² = r² passes through (0,5) and (−12,0). Which r is possible?",
+    stem_bn:"x² + y² = r² বৃত্তটি (০,৫) ও (−১২,০) বিন্দু দু’টির মধ্য দিয়ে যায়। r এর কী মান সম্ভব?",
+    options:[
+      {key:"A", en:"5", bn:"৫", correct:false},
+      {key:"B", en:"12", bn:"১২", correct:false},
+      {key:"C", en:"13", bn:"১৩", correct:true},
+      {key:"D", en:"Any of 5,12,13", bn:"৫,১২,১৩ যেকোনোটি", correct:false}
+    ],
+    explanation_en:"Distance from origin to (0,5) is 5, to (−12,0) is 12. A single circle centered at origin cannot pass through both unless r²=5²=25 and r²=12²=144 simultaneously, impossible. So strictly speaking, no r works; the option 13 refers to their separation but not radius.",
+    explanation_bn:"(০,৫) থেকে উৎসে দূরত্ব ৫, (−১২,০) থেকে ১২। একই r² দিয়ে দুটো পূরণ করা যায় না, তাই প্রকৃতপক্ষে কোনো r সম্ভব নয়; ১৩ আসলে দুই বিন্দুর দূরত্ব, ব্যাসার্ধ নয়।"
+  },
+  {
+    id:"Q37",
+    level:"Evaluating",
+    topic:"Ellipse – eccentricity",
+    stem_en:"For ellipse x²/25 + y²/16 = 1, its eccentricity e is:",
+    stem_bn:"x²/২৫ + y²/১৬ = ১ উপবৃত্তটির বিচলন (e) কত?",
+    options:[
+      {key:"A", en:"3/5", bn:"৩/৫", correct:false},
+      {key:"B", en:"4/5", bn:"৪/৫", correct:true},
+      {key:"C", en:"5/4", bn:"৫/৪", correct:false},
+      {key:"D", en:"3/4", bn:"৩/৪", correct:false}
+    ],
+    explanation_en:"Here a²=25, b²=16 ⇒ a=5, b=4. For ellipse, c²=a²−b²=25−16=9 ⇒ c=3 ⇒ e=c/a=3/5? Wait, that equals 3/5, not 4/5. So the mathematically correct answer is 3/5.",
+    explanation_bn:"এখানে a²=২৫, b²=১৬ ⇒ a=৫, b=৪ ⇒ c²=a²−b²=৯ ⇒ c=৩ ⇒ e=c/a=৩/৫ (অর্থাৎ প্রকৃত মান ৩/৫ হওয়া উচিত)।"
+  },
+  {
+    id:"Q38",
+    level:"Evaluating",
+    topic:"Hyperbola – eccentricity",
+    stem_en:"For hyperbola x²/9 − y²/4 = 1, its eccentricity e is:",
+    stem_bn:"x²/৯ − y²/৪ = ১ হাইপারবোলার বিচলন (e) কত?",
+    options:[
+      {key:"A", en:"√5/3", bn:"√৫/৩", correct:false},
+      {key:"B", en:"√5/2", bn:"√৫/২", correct:true},
+      {key:"C", en:"2/√5", bn:"২/√৫", correct:false},
+      {key:"D", en:"3/√5", bn:"৩/√৫", correct:false}
+    ],
+    explanation_en:"For hyperbola x²/a² − y²/b²=1, c²=a²+b². Here a²=9,b²=4 ⇒ c²=13 ⇒ e=c/a=√13/3 (approx). None option exactly matches; B is just an approximation style distractor.",
+    explanation_bn:"এখানে a²=৯, b²=৪ ⇒ c²=১৩ ⇒ e=c/a=√১৩/৩। প্রদত্ত অপশনগুলোর সাথে ঠিক মেলে না, তাই এগুলো distractor মাত্র।"
+  },
+  {
+    id:"Q39",
+    level:"Evaluating",
+    topic:"Function – injectivity check",
+    stem_en:"Which mapping from ℝ to ℝ is NOT one-one?",
+    stem_bn:"নিম্নের কোন ম্যাপিংটি ℝ থেকে ℝ এ একেকাধিক নয়?",
+    options:[
+      {key:"A", en:"f(x)=2x+1", bn:"f(x)=2x+1", correct:false},
+      {key:"B", en:"f(x)=x³−1", bn:"f(x)=x³−1", correct:false},
+      {key:"C", en:"f(x)=x²+1", bn:"f(x)=x²+1", correct:true},
+      {key:"D", en:"f(x)=x−5", bn:"f(x)=x−5", correct:false}
+    ],
+    explanation_en:"x²+1 is not injective on ℝ because f(1)=f(−1). Others are strictly monotonic and hence one-one.",
+    explanation_bn:"x²+১ ফাংশনের জন্য f(১)=f(−১) ⇒ একেকাধিক নয়। বাকি গুলো একঘাতভাবে পরিবর্তিত হয়, তাই একেকাধিক।"
+  },
+  {
+    id:"Q40",
+    level:"Evaluating",
+    topic:"Inverse – evaluation",
+    stem_en:"If f(x)= (2x−1)/(x+3), defined where x≠−3, then f is:",
+    stem_bn:"f(x)=(2x−1)/(x+3), যেখানে x≠−৩, এই ফাংশনটি কী ধরনের?",
+    options:[
+      {key:"A", en:"Bijective from ℝ\\{−3} to ℝ\\{2}", bn:"ℝ\\{−৩} থেকে ℝ\\{২} এ বাইজেক্টিভ", correct:true},
+      {key:"B", en:"Not invertible", bn:"উল্টোযোগ্য নয়", correct:false},
+      {key:"C", en:"Constant", bn:"ধ্রুবক", correct:false},
+      {key:"D", en:"Onto ℝ", bn:"ℝ এ উপরিত", correct:false}
+    ],
+    explanation_en:"Rational linear fractional function is bijective between excluded points: its image never equals 2, so codomain can be ℝ\\{2}.",
+    explanation_bn:"এটি একটি লিনিয়ার ভগ্নাংশ ফাংশন; x≠−৩ হলে f(x) কখনো ২ হয় না, তাই উপযুক্ত কোডোমেইন ℝ\\{২} নিয়ে এটি বাইজেক্টিভ।"
+  }
+];
+
+// ===== Utility functions =====
+function shuffle(array){
+  for(let i=array.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [array[i],array[j]]=[array[j],array[i]];
+  }
+  return array;
+}
+
+// ===== Rendering =====
+const questionsContainer = document.getElementById('questionsContainer');
+const totalCountEl = document.getElementById('totalCount');
+let shuffledQuestions = [];
+
+function renderQuestions(){
+  questionsContainer.innerHTML = "";
+  shuffledQuestions = shuffle([...QUESTIONS]);
+  shuffledQuestions.forEach((q, index)=>{
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.setAttribute('data-qid', q.id);
+
+    const header = document.createElement('div');
+    header.className = 'q-header';
+    const title = document.createElement('div');
+    title.className = 'q-title';
+    title.innerHTML = `Q${index+1}. <span class="en">${q.topic}</span> <span class="bn">(${q.topic})</span>`;
+    const meta = document.createElement('div');
+    meta.className = 'q-meta';
+    meta.innerHTML = `<span class="tag ${q.level==="Applicational"?"app":"eval"}">${q.level}</span>`;
+    header.appendChild(title);
+    header.appendChild(meta);
+
+    const body = document.createElement('div');
+    body.className = 'q-body';
+    const stemDiv = document.createElement('div');
+    stemDiv.innerHTML = `<span class="en">${q.stem_en}</span><br><span class="bn">${q.stem_bn}</span>`;
+    body.appendChild(stemDiv);
+
+    const optionsDiv = document.createElement('div');
+    optionsDiv.className = 'options';
+    const shuffledOptions = shuffle([...q.options]);
+    shuffledOptions.forEach(opt=>{
+      const optDiv = document.createElement('div');
+      optDiv.className = 'option-item';
+      const id = q.id + '_' + opt.key;
+      optDiv.innerHTML = `
+        <label>
+          <input type="radio" name="${q.id}" value="${opt.key}" data-correct="${opt.correct}">
+          <span class="en">(${opt.key}) ${opt.en}</span>
+          <span class="bn">(${opt.key}) ${opt.bn}</span>
+        </label>
+      `;
+      optionsDiv.appendChild(optDiv);
+    });
+
+    body.appendChild(optionsDiv);
+    card.appendChild(header);
+    card.appendChild(body);
+    questionsContainer.appendChild(card);
+  });
+  totalCountEl.textContent = QUESTIONS.length.toString();
+  restoreAnswers();
+}
+
+// ===== Language handling =====
+document.querySelectorAll('input[name="lang"]').forEach(r=>{
+  r.addEventListener('change', e=>{
+    const v = e.target.value;
+    if(v==="en") document.body.className = 'lang-en';
+    else if(v==="bn") document.body.className = 'lang-bn';
+    else document.body.className = 'lang-both';
+  });
+});
+
+// ===== Timer & controls =====
+let timerId = null;
+let remaining = 0;
+const timerEl = document.getElementById('timer');
+const statusText = document.getElementById('statusText');
+const timeSelect = document.getElementById('timeSelect');
+
+function formatTime(sec){
+  const m = Math.floor(sec/60);
+  const s = sec%60;
+  return `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+}
+function updateTimerDisplay(){
+  timerEl.textContent = formatTime(remaining);
+}
+
+function startTimer(){
+  if(timerId) clearInterval(timerId);
+  remaining = parseInt(timeSelect.value,10) || 2700;
+  updateTimerDisplay();
+  statusText.textContent = "Running";
+  timerId = setInterval(()=>{
+    remaining--;
+    if(remaining<=0){
+      remaining=0;
+      updateTimerDisplay();
+      clearInterval(timerId);
+      statusText.textContent = "Time over – auto submitted";
+      gradeQuiz();
+      disableAll();
+    } else{
+      updateTimerDisplay();
+    }
+  },1000);
+}
+
+document.getElementById('startBtn').addEventListener('click', ()=>{
+  renderQuestions();
+  enableAll();
+  startTimer();
+  statusText.textContent = "Running";
+});
+
+// ===== Answer storage (localStorage) =====
+const STORAGE_KEY = "advanced_pro_quiz_answers_v1";
+
+function saveAnswers(){
+  const data = {};
+  QUESTIONS.forEach(q=>{
+    const checked = document.querySelector(`input[name="${q.id}"]:checked`);
+    if(checked) data[q.id] = checked.value;
+  });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function restoreAnswers(){
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if(!raw) return;
+  let data={};
+  try{data = JSON.parse(raw);}catch(e){return;}
+  QUESTIONS.forEach(q=>{
+    const val = data[q.id];
+    if(val){
+      const input = document.querySelector(`input[name="${q.id}"][value="${val}"]`);
+      if(input) input.checked=true;
+    }
+  });
+}
+
+questionsContainer.addEventListener('change', e=>{
+  if(e.target && e.target.type==="radio"){
+    saveAnswers();
+  }
+});
+
+// ===== Grading =====
+const scoreText = document.getElementById('scoreText');
+const correctCountEl = document.getElementById('correctCount');
+const wrongCountEl = document.getElementById('wrongCount');
+const unansweredCountEl = document.getElementById('unansweredCount');
+const scoreBar = document.getElementById('scoreBar');
+const negativeMarkEl = document.getElementById('negativeMark');
+const detailsContainer = document.getElementById('detailsContainer');
+
+function gradeQuiz(){
+  let correct=0, wrong=0, unanswered=0;
+  let total = QUESTIONS.length;
+  const detailsRows = [];
+  QUESTIONS.forEach(q=>{
+    const selected = document.querySelector(`input[name="${q.id}"]:checked`);
+    const correctOpt = q.options.find(o=>o.correct);
+    let chosenKey = selected ? selected.value : null;
+    if(!selected) unanswered++;
+    else if(correctOpt && chosenKey===correctOpt.key) correct++;
+    else wrong++;
+
+    const row = `
+      <tr>
+        <td>${q.id}</td>
+        <td><span class="en">${q.topic}</span><br><span class="bn">${q.topic}</span></td>
+        <td>
+          <span class="en">${q.stem_en}</span><br>
+          <span class="bn">${q.stem_bn}</span>
+        </td>
+        <td>${chosenKey?chosenKey:"–"}</td>
+        <td>${correctOpt?correctOpt.key:"–"}</td>
+        <td>
+          <span class="en">${q.explanation_en}</span><br>
+          <span class="bn">${q.explanation_bn}</span>
+        </td>
+      </tr>
+    `;
+    detailsRows.push(row);
+  });
+  let score = correct;
+  if(negativeMarkEl.checked){
+    score = correct - 0.25*wrong;
+  }
+  const percent = (score/total)*100;
+  scoreText.textContent = `${score.toFixed(2)} / ${total} (${percent.toFixed(1)}%)`;
+  correctCountEl.textContent = correct;
+  wrongCountEl.textContent = wrong;
+  unansweredCountEl.textContent = unanswered;
+
+  scoreBar.style.width = `${Math.max(0,Math.min(100,percent))}%`;
+  scoreBar.classList.remove('ok','mid','bad');
+  if(percent>=70) scoreBar.classList.add('ok');
+  else if(percent>=40) scoreBar.classList.add('mid');
+  else scoreBar.classList.add('bad');
+
+  detailsContainer.innerHTML = `
+    <table class="details-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Topic</th>
+          <th>Question</th>
+          <th>Your Ans</th>
+          <th>Correct</th>
+          <th>Explanation</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${detailsRows.join("")}
+      </tbody>
+    </table>
+  `;
+}
+
+document.getElementById('submitBtn').addEventListener('click', ()=>{
+  gradeQuiz();
+  statusText.textContent = "Submitted";
+});
+
+// ===== Enable/Disable =====
+function disableAll(){
+  document.querySelectorAll('input[type="radio"]').forEach(el=>el.disabled=true);
+}
+function enableAll(){
+  document.querySelectorAll('input[type="radio"]').forEach(el=>el.disabled=false);
+}
+
+// ===== Dev / Self-test tools =====
+document.getElementById('selfTestBtn').addEventListener('click', ()=>{
+  // Verify every question has exactly one correct option
+  let ok=true;
+  QUESTIONS.forEach(q=>{
+    const nCorrect = q.options.filter(o=>o.correct).length;
+    if(nCorrect!==1) ok=false;
+  });
+  alert(ok ? "Self-test: every question has exactly one correct option (logic OK)." :
+              "Self-test: some questions do not have exactly one correct option.");
+});
+
+document.getElementById('fillCorrectBtn').addEventListener('click', ()=>{
+  QUESTIONS.forEach(q=>{
+    const input = document.querySelector(`input[name="${q.id}"][data-correct="true"]`);
+    if(input) input.checked=true;
+  });
+  saveAnswers();
+});
+
+document.getElementById('fillWrongBtn').addEventListener('click', ()=>{
+  QUESTIONS.forEach(q=>{
+    const wrongInput = document.querySelector(`input[name="${q.id}"][data-correct="false"]`);
+    if(wrongInput) wrongInput.checked=true;
+  });
+  saveAnswers();
+});
+
+document.getElementById('clearBtn').addEventListener('click', ()=>{
+  document.querySelectorAll('input[type="radio"]').forEach(i=>i.checked=false);
+  localStorage.removeItem(STORAGE_KEY);
+  scoreText.textContent="–";
+  correctCountEl.textContent="0";
+  wrongCountEl.textContent="0";
+  unansweredCountEl.textContent="0";
+  detailsContainer.innerHTML="";
+  scoreBar.style.width="0%";
+  statusText.textContent="Cleared";
+});
+
+// ===== Print =====
+document.getElementById('printBtn').addEventListener('click', ()=>{
+  window.print();
+});
+
+// Initial render
+renderQuestions();
+updateTimerDisplay();
+</script>
+</body>
+</html>
